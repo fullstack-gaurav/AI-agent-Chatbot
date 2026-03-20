@@ -1,0 +1,13 @@
+{
+  "pythonVersion": "3.12",
+  "executionEnvironments": [
+    {
+      "root": "apps/agent-runtime",
+      "extraPaths": ["apps/agent-runtime/src"]
+    },
+    {
+      "root": "apps/platform-service",
+      "extraPaths": ["apps/platform-service"]
+    }
+  ]
+}

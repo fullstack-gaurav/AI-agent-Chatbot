@@ -1,0 +1,26 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Debug Agent Runtime",
+        "type": "debugpy",
+        "request": "launch",
+        "module": "uvicorn",
+        "args": [
+          "main:app",
+          "--host",
+          "0.0.0.0",
+          "--port",
+          "8090"
+        ],
+        "cwd": "${workspaceFolder}",
+        "envFile": "${workspaceFolder}/.env",
+        "env": {
+          "PYTHONPATH": "${workspaceFolder}/src",
+          "DATABASE_URL": "postgresql://ds:ds@localhost:5432/ds",
+          "MCP_SERVER_URL": "http://localhost:8082/mcp"
+        },
+        "justMyCode": true
+      }
+    ]
+  }

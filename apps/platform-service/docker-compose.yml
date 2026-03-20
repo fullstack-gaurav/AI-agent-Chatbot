@@ -1,0 +1,26 @@
+services:
+  platform-service:
+    build: .
+    env_file:
+      - .env
+    ports:
+      - "8081:8081"
+    volumes:
+      - ./:/app
+    environment:
+      # MCP servers run on the host; 127.0.0.1 inside the container is the container itself.
+      MCP_SERVERS: >-
+        monitoring=http://host.docker.internal:8082/mcp,
+        data=http://host.docker.internal:8083/mcp,
+        model=http://host.docker.internal:8084/mcp,
+        operations=http://host.docker.internal:8085/mcp,
+        risk=http://host.docker.internal:8086/mcp
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    command:
+      [
+        "uvicorn", "main:app",
+        "--host", "0.0.0.0",
+        "--port", "8081",
+        "--reload"
+    ]

@@ -1,0 +1,3 @@
+# Downloaded Observal release package. It contains environment-specific secrets,
+# generated credentials, and local Compose state. Recreate it with ./start.sh.
+observal/

@@ -1,0 +1,25 @@
+services:
+  agent-runtime:
+    build: .
+    env_file:
+      - .env
+    ports:
+      - "8090:8080"
+    volumes:
+      - ./main.py:/app/main.py
+      - ./src:/app/src
+    environment:
+      WATCHFILES_FORCE_POLLING: "true"
+      DATABASE_URL: postgresql://ds:ds@host.docker.internal:5432/ds
+      MCP_GATEWAY_URL: http://host.docker.internal:8081/mcp
+      # Unset: spans print to the service logs. Set to send them to a collector.
+      # OTEL_EXPORTER_OTLP_ENDPOINT: http://host.docker.internal:4318
+    command:
+      [
+        "uvicorn", "main:app",
+        "--host", "0.0.0.0",
+        "--port", "8080",
+        "--reload",
+        "--reload-dir", "/app/src",
+        "--reload-dir", "/app",
+      ]
